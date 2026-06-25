@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Django local state
+Backend/.env
+Backend/db.sqlite3
+Backend/db.sqlite3.*
+Backend/*.log
+Backend/staticfiles/
+Backend/create_notifications.py
+
+# Frontend
+Frontend/node_modules/
+Frontend/dist/
+Frontend/.env
+Frontend/.env.local
+Frontend/.env.*.local
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
