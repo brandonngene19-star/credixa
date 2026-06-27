@@ -40,7 +40,7 @@ ALLOWED_HOSTS = [
     normalize_host(host)
     for host in config(
         'ALLOWED_HOSTS',
-        default='localhost,127.0.0.1,testserver',
+        default='localhost,127.0.0.1,testserver,.onrender.com',
     ).split(',')
     if host.strip()
 ]

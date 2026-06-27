@@ -4,6 +4,29 @@ import { FaEnvelope, FaLock, FaPhone, FaUser } from "react-icons/fa";
 
 import api from "../services/api";
 
+const getRegistrationErrorMessage = (error) => {
+  if (!error.response) {
+    return "Could not reach the backend. Check VITE_API_URL, Render status, and CORS settings.";
+  }
+
+  const data = error.response.data;
+
+  if (typeof data === "string") {
+    return data;
+  }
+
+  return (
+    data?.detail ||
+    data?.non_field_errors?.[0] ||
+    data?.username?.[0] ||
+    data?.email?.[0] ||
+    data?.phone?.[0] ||
+    data?.password?.[0] ||
+    data?.error ||
+    `Registration failed (${error.response.status}). Please check your details.`
+  );
+};
+
 export default function Register() {
   const navigate = useNavigate();
 
@@ -32,15 +55,7 @@ export default function Register() {
       await api.post("/users/register/", formData);
       navigate("/");
     } catch (error) {
-      const data = error.response?.data;
-      const message =
-        data?.username?.[0] ||
-        data?.email?.[0] ||
-        data?.phone?.[0] ||
-        data?.password?.[0] ||
-        "Registration failed. Please check your details.";
-
-      setErrorMessage(message);
+      setErrorMessage(getRegistrationErrorMessage(error));
       console.log(error);
     } finally {
       setLoading(false);
