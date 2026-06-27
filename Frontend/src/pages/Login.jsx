@@ -1,5 +1,5 @@
 import { useState, useContext } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   FaCreditCard,
   FaEye,
@@ -146,6 +146,18 @@ export default function Login() {
                 Login
               </button>
             </form>
+
+            <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4 text-center">
+              <p className="text-sm font-semibold text-slate-600">
+                New to Credixa?
+              </p>
+              <Link
+                to="/register"
+                className="mt-3 inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#075dea] bg-white text-base font-black text-[#075dea] transition hover:bg-[#075dea] hover:text-white"
+              >
+                Create account
+              </Link>
+            </div>
 
             <div className="my-8 flex items-center gap-6 text-sm font-semibold text-slate-400">
               <span className="h-px flex-1 bg-slate-200" />

@@ -12,6 +12,7 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 from pathlib import Path
 from datetime import timedelta
+from urllib.parse import urlparse
 
 from decouple import config
 
@@ -29,8 +30,14 @@ SECRET_KEY = config('SECRET_KEY')
 DEBUG_VALUE = config('DEBUG', default='False')
 DEBUG = str(DEBUG_VALUE).strip().lower() in {'1', 'true', 'yes', 'on', 'dev', 'development'}
 
+def normalize_host(value):
+    value = value.strip()
+    parsed = urlparse(value)
+    return parsed.netloc if parsed.netloc else value
+
+
 ALLOWED_HOSTS = [
-    host.strip()
+    normalize_host(host)
     for host in config(
         'ALLOWED_HOSTS',
         default='localhost,127.0.0.1,testserver',
@@ -167,7 +174,7 @@ SIMPLE_JWT = {
 
 MAX_TRANSFER_AMOUNT = config(
     'MAX_TRANSFER_AMOUNT',
-    default='10000.00',
+    default='1000000.00',
     cast=str,
 )
 
